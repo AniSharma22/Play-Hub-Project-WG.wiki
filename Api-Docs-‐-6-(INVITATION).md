@@ -19,6 +19,17 @@
   Type: `string`  
   Description: Unique identifier for the game associated with the invitation.
 
+```
+curl --location 'http://localhost:8081/api/invitations' \
+--header 'Content-Type: application/json' \
+--header 'Authorization: Bearer YOUR_JWT_TOKEN' \
+--data '{
+  "invited_user_id": "a8615c8b-27f9-4553-8262-5620bd7d16d0",
+  "slot_id": "cc43528e-4613-4124-8947-df71e989cbcc",
+  "game_id": "10802fac-8695-47dd-9875-7a63acdaf35a"
+}'
+```
+
 ### Responses
 
 #### 200 - Invitation Created
@@ -71,6 +82,11 @@
   Type: `string`  
   Enum: `["accept", "reject"]`  
   Description: Status to update the invitation with (accept or reject).
+### Request
+```
+curl --location --request PATCH 'http://localhost:8081/api/invitations/bde16bee-760c-4f2d-937c-4e78d4ea7a05?action=reject' \
+--header 'Authorization: Bearer YOUR_JWT_TOKEN'
+```
 
 ### Responses
 
@@ -113,6 +129,11 @@
 **Endpoint**: `/invitations`  
 **Method**: `GET`  
 **Description**: Retrieves a list of pending invitations for the user.
+### Request
+```
+curl --location 'http://localhost:8081/api/invitations' \
+--header 'Authorization: Bearer YOUR_JWT_TOKEN'
+```
 
 ### Responses
 
