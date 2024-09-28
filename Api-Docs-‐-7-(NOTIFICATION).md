@@ -23,7 +23,11 @@ curl --location 'http://localhost:8081/api/notifications' \
       "message": "Success",
       "notifications": [
         {
-          // Notification object
+            "notification_id": "string (uuid)",
+            "user_id": "string (uuid)",
+            "message": "string",
+            "is_read": "boolean",
+            "created_at": "string (date-time)"
         }
       ]
     }
