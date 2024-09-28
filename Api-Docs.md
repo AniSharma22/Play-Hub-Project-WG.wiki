@@ -146,15 +146,3 @@ curl --location --request POST 'http://localhost:8081/api/auth/logout'
 }
 ```
 
-#### 401: Unauthorized (If the user is not logged in or token is missing)
-```json
-{
-  "code": 401,
-  "message": "Unauthorized"
-}
-```
-
-## Authentication Notes
-- **Signup**: Make sure to validate the request body to ensure all fields (email, password, phone_no) are provided.
-- **Login**: On successful login, you will receive a JWT token. This token is required for accessing protected resources.
-- **Logout**: This endpoint invalidates the user session, though JWT tokens typically remain valid until expiration.
