@@ -6,7 +6,7 @@
 `POST /api/auth/signup`
 
 ### Description
-Allows users to sign up by providing their email, password, and phone number.
+Allows users to sign up by providing their email, password, phone number and gender.
 
 ### Request
 - **Method**: POST
@@ -14,12 +14,15 @@ Allows users to sign up by providing their email, password, and phone number.
 - **Headers**: None
 - **Body** (JSON):
 
-```json
-{
-  "email": "user@example.com",
-  "password": "password123",
-  "phone_no": "1234567890"
-}
+```
+curl --location 'http://localhost:8081/api/auth/signup' \
+--header 'Content-Type: application/json' \
+--data-raw '{
+    "email":"ywxyz.tmnopqrstu@watchguard.com",
+    "password":"sE(9nhdd",
+    "phone_no":"7417344464",
+    "gender": "male" 
+}'
 ```
 
 ### Response
@@ -71,11 +74,13 @@ Allows users to log in by providing their email and password.
 - **Headers**: `Content-Type: application/json`
 - **Body** (JSON):
 
-```json
-{
-  "email": "user@example.com",
-  "password": "password123"
-}
+```
+curl --location 'http://localhost:8081/api/auth/login' \
+--header 'Content-Type: application/json' \
+--data-raw '{
+    "email":"anish.sharma@watchguard.com",
+    "password":"Anish2003@"
+}'
 ```
 
 ### Response
@@ -126,6 +131,10 @@ Logs out the authenticated user.
 - **URL**: `http://localhost:8081/api/auth/logout`
 - **Headers**: None
 - **Body**: None
+
+```
+curl --location --request POST 'http://localhost:8081/api/auth/logout'
+```
 
 ### Response
 
